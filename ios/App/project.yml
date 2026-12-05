@@ -1,13 +1,13 @@
 name: WhipPop
 options:
   deploymentTarget:
-    iOS: '15.0'
+    iOS: '16.0'
 packages:
   CapApp-SPM:
     path: CapApp-SPM
 settings:
   base:
-    IPHONEOS_DEPLOYMENT_TARGET: '15.0'
+    IPHONEOS_DEPLOYMENT_TARGET: '16.0'
     SWIFT_VERSION: '5.0'
     MARKETING_VERSION: '2.0'
     CURRENT_PROJECT_VERSION: '4'
