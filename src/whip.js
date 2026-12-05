@@ -39,6 +39,7 @@ export class Whip {
  const dv=vn-vn/(1+drag*Math.abs(vn)*h);
  n.x+=(vx-nx*dv)*PIXELS_PER_METER*h;n.y+=(vy-ny*dv)*PIXELS_PER_METER*h+9.81*PIXELS_PER_METER*h*h;n.px=x;n.py=y;}
  const lambdas=new Float64Array(this.nodes.length);
+ Object.assign(this.nodes[0],{x:root.x,y:root.y,px:root.x,py:root.y});
  for(let k=0;k<12;k++){
  // Angle gradients use pixels; convert physical EI compliance to pixel units.
  for(let i=1;i<this.nodes.length-1;i++)lambdas[i]=bend(this.nodes[i-1],this.nodes[i],this.nodes[i+1],(this.segment/PIXELS_PER_METER)/(this.nodes[i].bendingRigidity*this.rigidityScale*PIXELS_PER_METER**2),h,lambdas[i]);Object.assign(this.nodes[0],{x:root.x,y:root.y,px:root.x,py:root.y});for(let i=1;i<this.nodes.length;i++){const a=this.nodes[i-1],b=this.nodes[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,diff=(d-this.segment)/d,wa=i===1?0:a.inv,wb=b.inv,sum=wa+wb;a.x+=dx*diff*wa/sum;a.y+=dy*diff*wa/sum;b.x-=dx*diff*wb/sum;b.y-=dy*diff*wb/sum;}}

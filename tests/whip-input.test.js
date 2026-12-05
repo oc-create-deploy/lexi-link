@@ -1,4 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {dragTarget} from '../src/input.js';import {Whip} from '../src/whip.js';
+import {dragTarget,DragMotion} from '../src/input.js';import {Whip} from '../src/whip.js';
 test('direct displacement ignores removed legacy sensitivity values',()=>{const o={base:{x:195,y:620},pointer:{x:200,y:630}};assert.deepEqual(dragTarget(o,{x:300,y:530},-200),{x:295,y:520});});
 test('grabbing the touch ring off centre does not jump the whip base or inject a false flick',()=>{const w=new Whip();assert(w.grab(230,640));assert.deepEqual(w.target,{x:195,y:620});w.step(1/120);assert.deepEqual(w.base,{x:195,y:620});});
+
+test('drag reconstruction attenuates touch jitter, converges exactly, and has no overshoot',()=>{const f=new DragMotion({x:195,y:620});let smoothJerk=0,rawJerk=0,last=195,lastRaw=195;for(let i=0;i<120;i++){const x=195+(i%2?2:-2);f.move({x,y:620});const p=f.step(1/120);smoothJerk+=Math.abs(p.x-last);rawJerk+=Math.abs(x-lastRaw);last=p.x;lastRaw=x;}assert(smoothJerk<rawJerk*.5);f.move({x:300,y:500});for(let i=0;i<120;i++){const p=f.step(1/120);assert(p.x<=300&&p.y>=500);}assert.deepEqual(f.position,{x:300,y:500});});
+test('input smoothing is independent of update rate and follows a flick promptly',()=>{const a=new DragMotion({x:0,y:0}),b=new DragMotion({x:0,y:0});a.move({x:100,y:0});b.move({x:100,y:0});for(let i=0;i<4;i++)a.step(1/120);for(let i=0;i<8;i++)b.step(1/240);assert(Math.abs(a.position.x-b.position.x)<1e-10);assert(a.position.x>93);a.move({x:0,y:0});for(let i=0;i<4;i++)a.step(1/120);assert(a.position.x<6);});
