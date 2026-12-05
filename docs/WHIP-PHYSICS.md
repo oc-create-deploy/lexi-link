@@ -27,3 +27,6 @@ HUD replaces the text-only Mach counter with a 0–2 Mach semicircular gauge, a 
 
 ## Rigid grip and drag anticipation (December 5)
 The finger now controls a 40 logical-pixel rigid grip. The rope attaches to its cap, not the finger/pommel. Grip orientation leans into reconstructed horizontal drag velocity (0.00032 radians per px/s), bounded to ±0.5 radians with a 45 ms exponential response. It returns upright at rest; translation remains 1:1, with no positional prediction or extra speed multiplier. This is an authored control aid, not measured wrist dynamics. Rope length, rigidity settings and measured supersonic-tip-only collisions are unchanged.
+
+### Full rotation correction
+Removed the upright spring and ±0.5rad cap after user feedback. The grip now follows the full two-dimensional reconstructed drag heading, using shortest-arc rotation with an18ms exponential response; holds the last heading below45px/s to suppress stationary jitter. No positional prediction or tip-speed scaling. Four-direction tests verify orientation, fixed grip length, cap attachment and no upright reset.
