@@ -9,6 +9,9 @@ An original offline whip-physics game replacing Lexi Link: Word Trails. Same exi
 
 Grab only the circular pommel at the handle base. Swing wide, then reverse direction to send a wave through the tapered rope. Only the fast moving tip hits. No swipe-line substitutes. The heavy root is constrained to a rigid handle, the rope uses weighted position-based constraints at 120 Hz, targets use Matter.js, and swept tip collision prevents tunneling.
 
+## Web
+Play at https://whip-pop.pages.dev/ on its own free Cloudflare Pages project. Static assets only; no paid Workers, functions, analytics or advertising. `npm run deploy:web` uses a server-side Cloudflare token, never a browser credential.
+
 ## Development
 `npm ci`, `npm test`, `npm run dev`, `npm run build`, `npx cap sync ios`. Browser acceptance: `node tests/whip-browser.cjs` with system Chromium (override `CHROMIUM`, `GAME_URL`). QA exposes read-only `whipObserve` only on development/explicit observe URL, never writes simulation state.
 

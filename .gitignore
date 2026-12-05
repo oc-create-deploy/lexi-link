@@ -83,3 +83,5 @@ ios/App/build/
 *.xcarchive
 *.ipa
 .DS_Store
+
+.wrangler/

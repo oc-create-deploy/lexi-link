@@ -1,1 +1,25 @@
-{"name":"whip-pop","version":"2.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build --base=./","test":"node --test tests/whip*.test.js","sync":"npm run build && cap sync ios"},"dependencies":{"@capacitor/core":"8.6.3","@capacitor/haptics":"8.0.2","@capacitor/ios":"8.6.3","matter-js":"0.20.0"},"devDependencies":{"@capacitor/cli":"8.6.3","@playwright/test":"1.65.2","vite":"7.3.8"}}
+{
+  "name": "whip-pop",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./",
+    "test": "node --test tests/whip*.test.js",
+    "sync": "npm run build && cap sync ios",
+    "deploy:web": "npm run build && wrangler pages deploy dist --project-name whip-pop --branch main"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.3",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/ios": "8.6.3",
+    "matter-js": "0.20.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "@playwright/test": "1.65.2",
+    "vite": "7.3.8",
+    "wrangler": "4.171.0"
+  }
+}
