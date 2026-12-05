@@ -1,5 +1,4 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {DEFAULT_SENSITIVITY,normalizeSensitivity,sensitivityGain,dragTarget} from '../src/input.js';import {Whip} from '../src/whip.js';
-test('sensitivity covers requested -200 to +200 range without reversal or a negative gain',()=>{assert.equal(sensitivityGain(-200),.25);assert.equal(sensitivityGain(0),1);assert.equal(sensitivityGain(200),4);assert.equal(sensitivityGain(DEFAULT_SENSITIVITY),.5);assert.equal(normalizeSensitivity(-500),-200);assert.equal(normalizeSensitivity(500),200);assert.equal(normalizeSensitivity(NaN),DEFAULT_SENSITIVITY);});
-test('control gain scales real base displacement, not the measured tip velocity',()=>{const origin={base:{x:195,y:620},pointer:{x:200,y:630}},pointer={x:300,y:530};assert.deepEqual(dragTarget(origin,pointer,-200),{x:220,y:595});assert.deepEqual(dragTarget(origin,pointer,200),{x:595,y:220});assert.deepEqual(dragTarget(origin,origin.pointer,200),origin.base);});
+import {dragTarget} from '../src/input.js';import {Whip} from '../src/whip.js';
+test('direct displacement ignores removed legacy sensitivity values',()=>{const o={base:{x:195,y:620},pointer:{x:200,y:630}};assert.deepEqual(dragTarget(o,{x:300,y:530},-200),{x:295,y:520});});
 test('grabbing the touch ring off centre does not jump the whip base or inject a false flick',()=>{const w=new Whip();assert(w.grab(230,640));assert.deepEqual(w.target,{x:195,y:620});w.step(1/120);assert.deepEqual(w.base,{x:195,y:620});});
