@@ -57,7 +57,8 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/simulator" -resultBundlePath "$RUNNER_TEMP/WhipPop.xcresult" \
             CODE_SIGNING_ALLOWED=NO test > "$RUNNER_TEMP/native-tests.log" 2>&1
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/WhipPop.xcresult" --output-path qa-ios/attachments
-      - name: Upload private QA evidence
+      - name: Upload Simulator QA evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: whip-pop-ios-qa
