@@ -7,7 +7,7 @@ export function segmentCircle(a,b,c,r){const dx=b.x-a.x,dy=b.y-a.y,t=clamp(((c.x
 export function segmentBox(a,b,c,w,h,angle=0,pad=3){const co=Math.cos(angle),si=Math.sin(angle),local=p=>({x:(p.x-c.x)*co+(p.y-c.y)*si,y:-(p.x-c.x)*si+(p.y-c.y)*co});a=local(a);b=local(b);let near=0,far=1;for(const [key,half]of [['x',w/2+pad],['y',h/2+pad]]){const d=b[key]-a[key];if(Math.abs(d)<1e-8){if(Math.abs(a[key])>half)return false;continue;}let t1=(-half-a[key])/d,t2=(half-a[key])/d;if(t1>t2)[t1,t2]=[t2,t1];near=Math.max(near,t1);far=Math.min(far,t2);if(near>far)return false;}return true;}
 // Planar discrete elastic rod: inextensible centreline, tapered mass and EI.
 // Effective braided-leather parameters are explicit approximations, not measured data.
-export const ROD={density:900,youngModulus:5e7,baseRadius:.006,tipRadius:.00012,airDensity:1.225,dragCoefficient:1.1};
+export const ROD={density:900,youngModulus:5e7,baseRadius:.006,tipRadius:.00006,airDensity:1.225,dragCoefficient:.35};
 export function normalizeRigidity(value){const n=Number(value);return Number.isFinite(n)?clamp(n,-100,100):0;}
 export function rigidityMultiplier(value){return 2**(normalizeRigidity(value)*3/100);}
 export function rodSection(t){const radius=ROD.baseRadius*(1-t)+ROD.tipRadius*t;return {radius,area:Math.PI*radius**2,bendingRigidity:ROD.youngModulus*Math.PI*radius**4/4};}

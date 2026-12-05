@@ -13,3 +13,6 @@ Warm off-white ink surfaces, no gradient type, no card-grid menu. Large tactile 
 
 ## Control/layout correction (Alex, December 5)
 All three gameplay areas occupy the upper screen. The lower region is reserved for the finger. No rendered handle, no angular handle or lever offset: the whip root follows the clamped finger directly. Tower platform is at logical y365, fruit stays above y455, critters at y205–305; finger base is constrained to y455–665.
+
+## Mach gauge
+Compact 100 px semicircle in the existing right-hand HUD. Lagoon arc below Mach 1, coral above, explicit 0/1/2 marks and an ink needle. Numeric Mach readout remains beneath the dial. No expanded HUD panel or chart; score, pause and playfield keep their places. Needle uses the existing peak-hold decay without extra animation or reduced-motion effects.
