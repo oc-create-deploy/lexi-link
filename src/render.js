@@ -15,7 +15,7 @@ export class Renderer {
  c.restore();}
  star(x,y,r,color){const c=this.c;c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,d=i%2?r*.3:r;const px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;i?c.lineTo(px,py):c.moveTo(px,py);}c.closePath();c.fillStyle=color;c.fill();}
  whip(whip,time){const c=this.c,nodes=whip.nodes;for(let pass=0;pass<3;pass++){c.lineCap='round';c.lineJoin='round';for(let i=1;i<nodes.length;i++){const a=nodes[i-1],b=nodes[i];c.beginPath();c.moveTo(a.x,a.y+(pass===0?3:0));c.lineTo(b.x,b.y+(pass===0?3:0));c.strokeStyle=pass===0?'#33565725':pass===1?'#856037':'#ffe6a2';c.lineWidth=(pass===0?8:pass===1?7:4.5)*(1-i/nodes.length*.75);c.stroke();}}
- const tip=nodes.at(-1);if(whip.energy>.65){this.star(tip.x,tip.y,7+whip.energy*9,'#fff6cb');}
+ const tip=nodes.at(-1);if(whip.crackGlow>0){this.star(tip.x,tip.y,7+whip.energy*9,'#fff6cb');}
  const p=whip.base;c.beginPath();c.arc(p.x,p.y,7,0,7);c.fillStyle='#fff0b6';c.fill();c.strokeStyle='#845c38';c.lineWidth=2;c.stroke();
  c.beginPath();c.arc(p.x,p.y,whip.held?25:29+Math.sin(time*3)*3,0,7);c.strokeStyle=whip.held?'#fff5c388':'#fff5c3cc';c.lineWidth=2;c.setLineDash(whip.held?[]:[4,6]);c.stroke();c.setLineDash([]);}
  draw(game,dt,time){const c=this.c,d=this.dpr;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,this.canvas.width/d,this.canvas.height/d);c.save();c.translate(this.ox,this.oy);c.scale(this.scale,this.scale);if(this.shake>0){c.translate((Math.random()-.5)*this.shake,(Math.random()-.5)*this.shake);this.shake=Math.max(0,this.shake-dt*35);}
