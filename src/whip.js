@@ -10,7 +10,7 @@ export function segmentBox(a,b,c,w,h,angle=0,pad=3){const co=Math.cos(angle),si=
 export class Whip {
  constructor(x=195,y=620){this.reset(x,y);}
  reset(x,y){this.base={x,y};this.target={x,y};this.length=WHIP_LENGTH_METERS*PIXELS_PER_METER;this.segment=this.length/36;let px=x,py=y;this.nodes=Array.from({length:37},(_,i)=>{const t=i/36;if(i){const a=-2.4+1.8*t;px+=Math.cos(a)*this.segment;py+=Math.sin(a)*this.segment;}return {x:px,y:py,px,py,inv:Math.pow(1+t*9,5)};});this.tipSpeed=0;this.tipSpeedMps=0;this.mach=0;this.held=false;this.energy=0;this.crackGlow=0;this.wasSupersonic=false;this.crackCooldown=0;this.sinceCrack=100;}
- grab(x,y){if(Math.hypot(x-this.base.x,y-this.base.y)>56)return false;this.held=true;this.move(x,y);return true;}
+ grab(x,y){if(Math.hypot(x-this.base.x,y-this.base.y)>56)return false;this.held=true;return true;}
  move(x,y){this.target={x:clamp(x,25,365),y:clamp(y,455,665)};}
  release(){this.held=false;}
  step(dt){const old={...this.base},to={...this.target},substeps=16,h=dt/substeps,damping=Math.pow(.997,dt/(1/120)/substeps),sweeps=[],cracks=[];let peak=0;

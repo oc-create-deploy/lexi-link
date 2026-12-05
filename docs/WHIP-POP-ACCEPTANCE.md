@@ -1,7 +1,7 @@
 # Whip Pop! replacement acceptance
 
 ## Identity
-Existing repository `oc-create-deploy/lexi-link`, existing bundle `com.play.wordcon`, ASC app `6812286038`. Name **Whip Pop!**, marketing version **2.0**, release candidate build **4**. Existing repository visibility preserved. Original Unity game retained in Git history with `legacy-lexi-link-before-whip-pop`; not included in new runtime.
+Existing repository `oc-create-deploy/lexi-link`, existing bundle `com.play.wordcon`, ASC app `6812286038`. Name **Whip Pop!**, marketing version **2.0**, release candidate build **7**. Existing repository visibility preserved. Original Unity game retained in Git history with `legacy-lexi-link-before-whip-pop`; not included in new runtime.
 
 ## Functional acceptance
 Pommel-only drag controls a rigid handle; weighted position-based tapered rope updated at 120 Hz transmits a wave. Fast swept tip, not full rope or swipe-line, applies target hits. Target rigid bodies use Matter.js. Three selectable modes; immediate retry, local score/progression/settings, pause/background safety, sound and native iOS haptics.
@@ -18,3 +18,6 @@ Tower Tumble: pyramid/arch/wall structures, cleared by knocking blocks off the s
 macOS/Xcode 26 workflow compiles Simulator, installs and launches it, runs XCTest UI steps (all 3 modes, pommel drag, pause, settings, relaunch), archives, validates binary bundle/display name/version/device family, exports privately and uploads. No camera/sensor/media hardware feature is claimed. Actual physical-device feel/performance remains a tester check, not established by Simulator or browser.
 
 App Store metadata was changed to the new name, subtitle, description and draft 2.0 without public submission. Beta build processing, intended tester/group membership and installable status must be read from ASC before declaring delivery.
+
+## Superseding acceptance
+The original low-field/handle prototype above is historical. Current release uses upper gameplay in all three modes, direct base with no handle, strict SI-measured Mach >1 crack-only impacts, and a persistent −200% to +200% sensitivity control (default −100%=½×). 17 engine/input checks pass. Updated real-pointer browser acceptance clears the tower at the reduced default, verifies actual Mach>1 cracks, next-level/reload persistence, settings endpoints/reset/persistence and paused-game settings. XcodeGen bundle resources are explicit source entries with buildPhase resources; CI checks actual packaged public/index.html and config before launch. Native/App Store validation for the latest candidate remains pending until its release record is updated.

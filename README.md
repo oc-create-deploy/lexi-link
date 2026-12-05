@@ -22,3 +22,6 @@ Capacitor 8, iPhone portrait, iOS 16+, version 2.0, no ads/accounts/analytics/pu
 
 ## Control/layout correction (Alex, December 5)
 All three gameplay areas occupy the upper screen. The lower region is reserved for the finger. No rendered handle, no angular handle or lever offset: the whip root follows the clamped finger directly. Tower platform is at logical y365, fruit stays above y455, critters at y205–305; finger base is constrained to y455–665.
+
+## Sensitivity
+Settings (home or pause) offers −200% to +200% drag sensitivity, remembered per device. The explicit curve is ¼× to 4×; default −100% is ½×. Off-centre grips do not jump the base. Only the actual simulated supersonic tip crack can hit; sensitivity never changes the speed-of-sound threshold.

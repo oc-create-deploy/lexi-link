@@ -15,3 +15,6 @@ This is a simplified two-dimensional game simulation, not a validated aerodynami
 
 ## Evidence
 14 unit checks include slow-versus-fast input replay, direct SI/Mach equality, strict sonic/subsonic/non-crack guards for all target kinds, stable idle towers and rotated-box contact. One sampled slow replay peaked near 28 m/s with no cracks; a strong wave exceeded 387 m/s and cracked. Real browser pointer gestures still clear the upper tower under the strict gate, advance level and persist it; controls remain below the gameplay area. CI native acceptance is separate.
+
+## Sensitivity (latest user refinement)
+Persistent Settings control spans −200% to +200%, with 10-point buttons and a slider. The signed setting is an explicit logarithmic control curve: −200% = ¼× drag displacement, 0% = 1:1, +200% = 4×. Default −100% = ½×. Pointer deltas are measured from the grip origin; an off-centre grab cannot teleport the base or inject a fake flick. Gain scales the actual base trajectory fed into the rope solver, not the tip-speed result, Mach threshold, crack event or collision eligibility. Available from both home and paused-game Settings. 17 unit tests plus real-input browser checks cover endpoints, reset, persistence, default-setting tower completion and returning from settings without resuming a paused game.
