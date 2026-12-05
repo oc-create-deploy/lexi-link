@@ -8,6 +8,8 @@ export function segmentBox(a,b,c,w,h,angle=0,pad=3){const co=Math.cos(angle),si=
 // Planar discrete elastic rod: inextensible centreline, tapered mass and EI.
 // Effective braided-leather parameters are explicit approximations, not measured data.
 export const ROD={density:900,youngModulus:5e7,baseRadius:.006,tipRadius:.00012,airDensity:1.225,dragCoefficient:1.1};
+export function normalizeRigidity(value){const n=Number(value);return Number.isFinite(n)?clamp(n,-100,100):0;}
+export function rigidityMultiplier(value){return 2**(normalizeRigidity(value)*3/100);}
 export function rodSection(t){const radius=ROD.baseRadius*(1-t)+ROD.tipRadius*t;return {radius,area:Math.PI*radius**2,bendingRigidity:ROD.youngModulus*Math.PI*radius**4/4};}
 // XPBD angle constraint with zero intrinsic curvature. EI scales as radius^4.
 function bend(a,b,c,compliance,h,lambda){
@@ -22,8 +24,9 @@ function bend(a,b,c,compliance,h,lambda){
 }
 // 16 physical substeps resolve brief tip-speed peaks; no fake speed multiplier.
 export class Whip {
- constructor(x=195,y=620){this.reset(x,y);}
- reset(x,y){this.base={x,y};this.target={x,y};this.length=WHIP_LENGTH_METERS*PIXELS_PER_METER;this.segment=this.length/36;let px=x,py=y;this.nodes=Array.from({length:37},(_,i)=>{const t=i/36;if(i){const a=-2.4+1.8*t;px+=Math.cos(a)*this.segment;py+=Math.sin(a)*this.segment;}return {x:px,y:py,px,py,inv:i?1/(ROD.density*rodSection(t).area*(this.segment/PIXELS_PER_METER)):0,radius:rodSection(t).radius,bendingRigidity:rodSection(t).bendingRigidity};});this.tipSpeed=0;this.tipSpeedMps=0;this.mach=0;this.held=false;this.energy=0;this.crackGlow=0;this.wasSupersonic=false;this.crackCooldown=0;this.sinceCrack=100;}
+ constructor(x=195,y=620){this.rigidity=0;this.reset(x,y);}
+ setRigidity(value){this.rigidity=normalizeRigidity(value);this.rigidityScale=rigidityMultiplier(this.rigidity);}
+ reset(x,y){this.setRigidity(this.rigidity);this.base={x,y};this.target={x,y};this.length=WHIP_LENGTH_METERS*PIXELS_PER_METER;this.segment=this.length/36;let px=x,py=y;this.nodes=Array.from({length:37},(_,i)=>{const t=i/36;if(i){const a=-2.4+1.8*t;px+=Math.cos(a)*this.segment;py+=Math.sin(a)*this.segment;}return {x:px,y:py,px,py,inv:i?1/(ROD.density*rodSection(t).area*(this.segment/PIXELS_PER_METER)):0,radius:rodSection(t).radius,bendingRigidity:rodSection(t).bendingRigidity};});this.tipSpeed=0;this.tipSpeedMps=0;this.mach=0;this.held=false;this.energy=0;this.crackGlow=0;this.wasSupersonic=false;this.crackCooldown=0;this.sinceCrack=100;}
  grab(x,y){if(Math.hypot(x-this.base.x,y-this.base.y)>56)return false;this.held=true;return true;}
  move(x,y){this.target={x:clamp(x,25,365),y:clamp(y,455,665)};}
  release(){this.held=false;}
@@ -38,7 +41,7 @@ export class Whip {
  const lambdas=new Float64Array(this.nodes.length);
  for(let k=0;k<12;k++){
  // Angle gradients use pixels; convert physical EI compliance to pixel units.
- for(let i=1;i<this.nodes.length-1;i++)lambdas[i]=bend(this.nodes[i-1],this.nodes[i],this.nodes[i+1],(this.segment/PIXELS_PER_METER)/(this.nodes[i].bendingRigidity*PIXELS_PER_METER**2),h,lambdas[i]);Object.assign(this.nodes[0],{x:root.x,y:root.y,px:root.x,py:root.y});for(let i=1;i<this.nodes.length;i++){const a=this.nodes[i-1],b=this.nodes[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,diff=(d-this.segment)/d,wa=i===1?0:a.inv,wb=b.inv,sum=wa+wb;a.x+=dx*diff*wa/sum;a.y+=dy*diff*wa/sum;b.x-=dx*diff*wb/sum;b.y-=dy*diff*wb/sum;}}
+ for(let i=1;i<this.nodes.length-1;i++)lambdas[i]=bend(this.nodes[i-1],this.nodes[i],this.nodes[i+1],(this.segment/PIXELS_PER_METER)/(this.nodes[i].bendingRigidity*this.rigidityScale*PIXELS_PER_METER**2),h,lambdas[i]);Object.assign(this.nodes[0],{x:root.x,y:root.y,px:root.x,py:root.y});for(let i=1;i<this.nodes.length;i++){const a=this.nodes[i-1],b=this.nodes[i],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,diff=(d-this.segment)/d,wa=i===1?0:a.inv,wb=b.inv,sum=wa+wb;a.x+=dx*diff*wa/sum;a.y+=dy*diff*wa/sum;b.x-=dx*diff*wb/sum;b.y-=dy*diff*wb/sum;}}
  const after={x:tip.x,y:tip.y},speed=Math.hypot(after.x-before.x,after.y-before.y)/h,speedMps=speed/PIXELS_PER_METER,mach=speedMps/SPEED_OF_SOUND,supersonic=mach>1;
  this.crackCooldown=Math.max(0,this.crackCooldown-h);this.sinceCrack+=h;
  if(supersonic&&!this.wasSupersonic&&this.crackCooldown===0){this.sinceCrack=0;this.crackCooldown=.08;this.crackGlow=.12;cracks.push({x:after.x,y:after.y,mach,speedMps});}

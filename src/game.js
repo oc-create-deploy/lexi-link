@@ -31,6 +31,6 @@ export class Game {
  }
  loseLife(reason){this.lives=Math.max(0,this.lives-1);this.missed++;this.combo=0;this.event('miss',{reason});if(!this.lives)this.finish(false);}
  finish(win){if(this.status!=='playing')return;this.status=win?'won':'lost';this.event('finish',{win,score:this.score,stars:this.mode==='tower'?this.cracks<=5?3:this.cracks<=10?2:1:this.lives});}
- snapshot(){return {mode:this.mode,level:this.level,status:this.status,score:this.score,lives:this.lives,time:this.time,cracks:this.cracks,remaining:this.targets.filter(t=>!t.cleared).length,targets:this.targets.filter(t=>!t.cleared).map(t=>({id:t.id,x:t.body.position.x,y:t.body.position.y,kind:t.kind})),base:{...this.whip.base},tip:{...this.whip.nodes.at(-1)},tipSpeed:this.whip.tipSpeed,tipSpeedMps:this.whip.tipSpeedMps,mach:this.whip.mach,peakMach:this.peakMach};}
+ snapshot(){return {mode:this.mode,rigidity:this.whip.rigidity,rigidityScale:this.whip.rigidityScale,level:this.level,status:this.status,score:this.score,lives:this.lives,time:this.time,cracks:this.cracks,remaining:this.targets.filter(t=>!t.cleared).length,targets:this.targets.filter(t=>!t.cleared).map(t=>({id:t.id,x:t.body.position.x,y:t.body.position.y,kind:t.kind})),base:{...this.whip.base},tip:{...this.whip.nodes.at(-1)},tipSpeed:this.whip.tipSpeed,tipSpeedMps:this.whip.tipSpeedMps,mach:this.whip.mach,peakMach:this.peakMach};}
  dispose(){Composite.clear(this.engine.world,false);Engine.clear(this.engine);}
 }

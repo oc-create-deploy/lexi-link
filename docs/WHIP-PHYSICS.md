@@ -13,3 +13,6 @@ The previous rope had zero bending stiffness and arbitrary inverse mass increasi
 - Only measured free-tip speed above 343 m/s during a crack can hit. Sound preferences cannot bypass this gate. Subsonic touches do nothing.
 
 This is a physically motivated 2D real-time approximation, **not exact whip physics**. It lacks calibrated braided-material hysteresis, torsion, self-contact, axial stretch, aerodynamic shock feedback and full 3D motion. No claims of laboratory validation or exact replication. Desktop replay and phone-sized browser tests are functional numerical checks; hardware feel remains to be assessed on a real phone.
+
+## Adjustable flexibility
+Settings has a single Flexible → Rigid slider, plus step buttons and Reset flexibility. Default midpoint preserves the researched baseline. The normalized −100…100 preference maps logarithmically to 0.125…8× bending rigidity (EI), displaying the actual stiffness multiplier. This scales bending compliance only: taper, mass, length, drag, base movement and sonic threshold are untouched. Value persists, applies to newly started modes, and updates an existing whip while paused without advancing simulation or repositioning its nodes. These are gameplay material variants, not calibrated specific leather grades.
