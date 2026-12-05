@@ -26,13 +26,14 @@ function bend(a,b,c,compliance,h,lambda){
 export class Whip {
  constructor(x=195,y=620){this.rigidity=0;this.reset(x,y);}
  setRigidity(value){this.rigidity=normalizeRigidity(value);this.rigidityScale=rigidityMultiplier(this.rigidity);}
- reset(x,y){this.setRigidity(this.rigidity);this.base={x,y};this.target={x,y};this.length=WHIP_LENGTH_METERS*PIXELS_PER_METER;this.segment=this.length/36;let px=x,py=y;this.nodes=Array.from({length:37},(_,i)=>{const t=i/36;if(i){const a=-2.4+1.8*t;px+=Math.cos(a)*this.segment;py+=Math.sin(a)*this.segment;}return {x:px,y:py,px,py,inv:i?1/(ROD.density*rodSection(t).area*(this.segment/PIXELS_PER_METER)):0,radius:rodSection(t).radius,bendingRigidity:rodSection(t).bendingRigidity};});this.tipSpeed=0;this.tipSpeedMps=0;this.mach=0;this.held=false;this.energy=0;this.crackGlow=0;this.wasSupersonic=false;this.crackCooldown=0;this.sinceCrack=100;}
+ reset(x,y){this.setRigidity(this.rigidity);this.base={x,y};this.target={x,y};this.handleLength=40;this.handleAngle=-Math.PI/2;this.length=WHIP_LENGTH_METERS*PIXELS_PER_METER;this.segment=this.length/36;let px=x,py=y-this.handleLength;this.nodes=Array.from({length:37},(_,i)=>{const t=i/36;if(i){const a=-2.4+1.8*t;px+=Math.cos(a)*this.segment;py+=Math.sin(a)*this.segment;}return {x:px,y:py,px,py,inv:i?1/(ROD.density*rodSection(t).area*(this.segment/PIXELS_PER_METER)):0,radius:rodSection(t).radius,bendingRigidity:rodSection(t).bendingRigidity};});this.tipSpeed=0;this.tipSpeedMps=0;this.mach=0;this.held=false;this.energy=0;this.crackGlow=0;this.wasSupersonic=false;this.crackCooldown=0;this.sinceCrack=100;}
  grab(x,y){if(Math.hypot(x-this.base.x,y-this.base.y)>56)return false;this.held=true;return true;}
  move(x,y){this.target={x:clamp(x,25,365),y:clamp(y,455,665)};}
  release(){this.held=false;}
- step(dt){const old={...this.base},to={...this.target},substeps=16,h=dt/substeps,sweeps=[],cracks=[];let peak=0;
+ handleTip(base=this.base,angle=this.handleAngle){return {x:base.x+Math.cos(angle)*this.handleLength,y:base.y+Math.sin(angle)*this.handleLength};}
+ step(dt){const previousAngle=this.handleAngle;const desired=-Math.PI/2+clamp((this.target.x-this.base.x)/Math.max(dt,.001)*.00032,-.5,.5);this.handleAngle+=(desired-this.handleAngle)*(-Math.expm1(-dt/.045));const old={...this.base},to={...this.target},substeps=16,h=dt/substeps,sweeps=[],cracks=[];let peak=0;
  for(let step=1;step<=substeps;step++){
- const root={x:old.x+(to.x-old.x)*step/substeps,y:old.y+(to.y-old.y)*step/substeps};const tip=this.nodes.at(-1),before={x:tip.x,y:tip.y};
+ const root=this.handleTip({x:old.x+(to.x-old.x)*step/substeps,y:old.y+(to.y-old.y)*step/substeps},previousAngle+(this.handleAngle-previousAngle)*step/substeps);const tip=this.nodes.at(-1),before={x:tip.x,y:tip.y};
  for(let i=1;i<this.nodes.length;i++){const n=this.nodes[i],x=n.x,y=n.y;const vx=(n.x-n.px)/h/PIXELS_PER_METER,vy=(n.y-n.py)/h/PIXELS_PER_METER;
  const tangent=this.nodes[i-1],tx=n.x-tangent.x,ty=n.y-tangent.y,tl=Math.hypot(tx,ty)||1,nx=-ty/tl,ny=tx/tl;
  const vn=vx*nx+vy*ny,drag=ROD.airDensity*ROD.dragCoefficient*n.radius*(this.segment/PIXELS_PER_METER)*n.inv;
