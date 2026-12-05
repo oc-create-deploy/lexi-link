@@ -1,4 +1,6 @@
 import './style.css';
+import {Capacitor} from '@capacitor/core';
+import {Haptics,ImpactStyle} from '@capacitor/haptics';
 import {Game,MODES} from './game.js';
 import {Renderer} from './render.js';
 import {AudioFX} from './audio.js';
@@ -9,7 +11,7 @@ let prefs=read('prefs',{sound:true,haptics:true,calm:matchMedia('(prefers-reduce
 renderer.resize();addEventListener('resize',()=>renderer.resize());
 function applyPrefs(){audio.enabled=prefs.sound;renderer.calm=prefs.calm;for(const key of ['sound','haptics','calm'])$(key).checked=prefs[key];}
 applyPrefs();
-function haptic(){if(prefs.haptics)navigator.vibrate?.(8);}
+function haptic(){if(!prefs.haptics)return;if(Capacitor.isNativePlatform())void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});else navigator.vibrate?.(8);}
 function event(kind,e){if(kind==='crack'){audio.play('crack',e.power);renderer.star(e.x,e.y,8,'#fff');haptic();}
  if(kind==='hit'||kind==='topple'){renderer.burst(e,kind==='hit'?9:15);if(kind==='hit')audio.play('pop',.3);}
  if(kind==='pop'){renderer.burst(e,24);renderer.text(e,e.combo>1?`${e.combo}× COMBO`:`+${e.points}`);audio.play('pop',Math.min(1,e.combo*.2));haptic();}

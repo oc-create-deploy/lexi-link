@@ -3,7 +3,7 @@
 ## Platform
 web
 ## Stack
-Canvas 2D + JavaScript physics, packaged with Capacitor for iOS. Replaces the previous Unity word game in the same private repository.
+Canvas 2D + JavaScript physics, packaged with Capacitor for iOS. Replaces the previous Unity word game in the same existing repository (existing visibility preserved).
 ## Users
 Family-friendly casual players. User approved three modes: tower demolition, falling fruit and charging toy creatures.
 ## Product Purpose

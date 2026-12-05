@@ -24,7 +24,7 @@ export class Game {
  if(this.mode!=='tower'){this.spawnClock-=dt;if(this.spawnClock<=0){this.spawn();this.spawnClock=this.mode==='fruit'?.65+this.rng()*.5:Math.max(.55,1.6-this.time*.016);}if(this.time>=this.duration&&this.status==='playing')this.finish(true);this.targets=this.targets.filter(t=>!t.cleared);}
  else if(this.targets.every(t=>t.cleared)){this.settle+=dt;if(this.settle>.45)this.finish(true);}
  }
- hit(t,motion){const p=t.body.position;if(t.kind==='block'){const dx=motion.b.x-motion.a.x,dy=motion.b.y-motion.a.y,n=Math.hypot(dx,dy)||1;Body.setVelocity(t.body,{x:clamp(dx/n*motion.speed*.009,-24,24),y:clamp(dy/n*motion.speed*.007-3,-22,16)});Body.setAngularVelocity(t.body,(dx>=0?1:-1)*.22);if(!t.hit){this.score+=25;t.hit=true;}this.event('hit',{x:p.x,y:p.y,color:t.color});return;}
+ hit(t,motion){const p=t.body.position;if(t.kind==='block'){t.strikes=(t.strikes||0)+1;if(t.strikes>=2){t.cleared=true;Composite.remove(this.engine.world,t.body);this.score+=75;this.event('topple',{x:p.x,y:p.y,color:t.color});return;}const dx=motion.b.x-motion.a.x,dy=motion.b.y-motion.a.y,n=Math.hypot(dx,dy)||1;Body.setVelocity(t.body,{x:clamp(dx/n*motion.speed*.009,-24,24),y:clamp(dy/n*motion.speed*.007-3,-22,16)});Body.setAngularVelocity(t.body,(dx>=0?1:-1)*.22);if(!t.hit){this.score+=25;t.hit=true;}this.event('hit',{x:p.x,y:p.y,color:t.color});return;}
  t.cleared=true;Composite.remove(this.engine.world,t.body);if(t.kind==='bomb'){this.combo=0;this.loseLife('Oops! That was a bomb');this.event('bomb',{x:p.x,y:p.y});return;}
  this.combo=this.time-this.lastHit<1.4?this.combo+1:1;this.lastHit=this.time;const points=100*Math.min(5,this.combo);this.score+=points;this.event('pop',{x:p.x,y:p.y,color:t.color,kind:t.kind,points,combo:this.combo});
  }

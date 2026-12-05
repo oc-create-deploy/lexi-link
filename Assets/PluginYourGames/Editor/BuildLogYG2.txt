@@ -1,3 +1,0 @@
-Build path: D:/wordconBack/build_def_5
-Build number: 6
-PluginYG version: 2.005

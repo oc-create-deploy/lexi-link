@@ -3,9 +3,8 @@ options:
   deploymentTarget:
     iOS: '15.0'
 packages:
-  Capacitor:
-    url: https://github.com/ionic-team/capacitor-swift-pm.git
-    exactVersion: 8.6.3
+  CapApp-SPM:
+    path: CapApp-SPM
 settings:
   base:
     IPHONEOS_DEPLOYMENT_TARGET: '15.0'
@@ -25,19 +24,16 @@ targets:
       - App/public
       - App/capacitor.config.json
       - App/config.xml
-    info:
-      path: App/Info.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.play.wordcon
+        INFOPLIST_FILE: App/Info.plist
         PRODUCT_NAME: App
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: '1'
     dependencies:
-      - package: Capacitor
-        product: Capacitor
-      - package: Capacitor
-        product: Cordova
+      - package: CapApp-SPM
+        product: CapApp-SPM
   WhipPopUITests:
     type: bundle.ui-testing
     platform: iOS
