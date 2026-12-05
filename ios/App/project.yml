@@ -21,7 +21,8 @@ targets:
       - path: App
         excludes: [Info.plist, public, capacitor.config.json, config.xml]
     resources:
-      - App/public
+      - path: App/public
+        type: folder
       - App/capacitor.config.json
       - App/config.xml
     settings:
