@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#85d8da"><title>Whip Pop! — Three whip-physics playgrounds</title><meta name="description" content="A little flick. A big POP! Topple toy towers, pop flying fruit and boop mischievous critters in three playful whip-physics modes."><link rel="icon" href="/art/icon.png"><link rel="canonical" href="https://whip-pop.pages.dev/"></head><body>
 <main id="app">
-<canvas id="world" aria-label="Whip game. Drag the handle pommel, swing, then reverse direction to crack the tip." tabindex="0"></canvas>
+<canvas id="world" aria-label="Whip game. Drag the whip base in the lower area, swing, then reverse direction to crack the tip." tabindex="0"></canvas>
 <header id="hud" hidden><button id="pause" class="round" aria-label="Pause game"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg></button><div class="score"><span id="mode-label">TOWER TUMBLE</span><strong id="score">0</strong></div><div id="metric" class="metric">LEVEL 1</div></header>
 <section id="home" class="screen home">
 <div class="home-top"><button id="settings" class="round" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M9 5v6M15 13v6"/></svg></button><span class="offline">A little flick. A big POP.</span></div>
@@ -11,7 +11,7 @@
 <button class="mode rush" data-mode="rush"><span class="mode-art"><svg viewBox="0 0 70 65"><path d="M14 18 10 5l20 10h13L60 5l-4 15c19 35-9 43-21 43S-4 52 14 18Z"/><path class="eye" d="M24 31v7m21-7v7"/></svg></span><span><strong>Critter Rush</strong><small>Boop the rascals. Guard the line.</small></span><svg class="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
 </div><p class="home-foot" id="progress">All three playgrounds. No waiting.</p>
 </section>
-<div id="instruction" hidden><strong>Grab the red pommel</strong><span>Swing wide, then flick back. Only the tip hits.</span></div>
+<div id="instruction" hidden><strong>Hold the whip’s base</strong><span>Swing wide, then flick back. Only the tip hits.</span></div>
 <div id="game-bottom" hidden><div id="goal"></div><button id="help" aria-label="Show whip controls">How to whip</button></div>
 <section id="overlay" class="overlay" hidden><div class="sheet"><div id="sheet-art"></div><h2 id="sheet-title"></h2><p id="sheet-copy"></p><div id="sheet-details"></div><button id="primary" class="big-button">Continue</button><button id="secondary" class="text-button">Back to playgrounds</button></div></section>
 <section id="preferences" class="overlay" hidden><div class="sheet settings-sheet"><h2>Your playground</h2><label>Sound effects<input id="sound" type="checkbox" role="switch"></label><label>Haptics<input id="haptics" type="checkbox" role="switch"></label><label>Calmer effects<input id="calm" type="checkbox" role="switch"></label><button id="close-settings" class="big-button">Done</button><p>Offline play · No ads · No accounts</p><a href="privacy.html">Privacy & support</a></div></section>

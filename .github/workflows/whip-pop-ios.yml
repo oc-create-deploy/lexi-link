@@ -5,7 +5,7 @@ on:
       build_number:
         description: Unique App Store build number
         required: true
-        default: '4'
+        default: '5'
       upload:
         description: Upload signed build to TestFlight after simulator validation
         type: boolean
@@ -22,6 +22,11 @@ jobs:
       KEYCHAIN_PASSWORD: temporary-whip-pop-keychain
     steps:
       - uses: actions/checkout@v4
+      - name: Start Simulator boot
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin);v=[v for a in d["devices"].values() for v in a if v["name"] in ["iPhone 17 Pro Max","iPhone 17"]];print(next((x["udid"] for x in v if x["name"]=="iPhone 17 Pro Max"),v[0]["udid"]))')
+          xcrun simctl boot "$UDID"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -39,10 +44,15 @@ jobs:
           -destination 'generic/platform=iOS Simulator'
           -derivedDataPath "$RUNNER_TEMP/simulator"
           CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/simulator-build.log" 2>&1
+      - name: Verify packaged game resources
+        run: |
+          APP="$RUNNER_TEMP/simulator/Build/Products/Debug-iphonesimulator/App.app"
+          test -f "$APP/public/index.html"
+          test -f "$APP/capacitor.config.json"
+          test -d "$APP/public/assets"
+          /usr/libexec/PlistBuddy -c 'Print CFBundleDisplayName' "$APP/Info.plist"
       - name: Boot and inspect real iOS runtime
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;d=json.load(sys.stdin);print(next(v["udid"] for a in d["devices"].values() for v in a if "iPhone 17"==v["name"]))')
-          xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$RUNNER_TEMP/simulator/Build/Products/Debug-iphonesimulator/App.app"
           xcrun simctl launch "$UDID" "$BUNDLE_ID"

@@ -10,7 +10,7 @@ settings:
     IPHONEOS_DEPLOYMENT_TARGET: '16.0'
     SWIFT_VERSION: '5.0'
     MARKETING_VERSION: '2.0'
-    CURRENT_PROJECT_VERSION: '4'
+    CURRENT_PROJECT_VERSION: '5'
     TARGETED_DEVICE_FAMILY: '1'
     CODE_SIGN_STYLE: Automatic
 targets:
@@ -20,11 +20,13 @@ targets:
     sources:
       - path: App
         excludes: [Info.plist, public, capacitor.config.json, config.xml]
-    resources:
       - path: App/public
         type: folder
-      - App/capacitor.config.json
-      - App/config.xml
+        buildPhase: resources
+      - path: App/capacitor.config.json
+        buildPhase: resources
+      - path: App/config.xml
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.play.wordcon

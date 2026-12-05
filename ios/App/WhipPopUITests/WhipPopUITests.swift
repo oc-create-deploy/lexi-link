@@ -1,20 +1,20 @@
 import XCTest
 final class WhipPopUITests: XCTestCase {
- func testThreePlaygroundsAndPommel() throws {
+ func testThreePlaygroundsAndDirectWhipBase() throws {
   continueAfterFailure = false
   let app = XCUIApplication(); app.launch()
   let tower = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Tower Tumble'")).firstMatch
   XCTAssertTrue(tower.waitForExistence(timeout: 25))
   capture("01-menu")
   tower.tap(); sleep(2); capture("02-tower")
-  // Real touchscreen event at the pommel, followed by a rapid upward swing.
+  // Real touchscreen event at the whip base, followed by a rapid upward swing.
   let frame = app.frame, scale = min(frame.width / 390, frame.height / 760)
   let ox = (frame.width - 390 * scale) / 2, oy = (frame.height - 760 * scale) / 2
   func point(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: ox + x * scale, dy: oy + y * scale))
   }
-  point(195,590).press(forDuration: 0.1, thenDragTo: point(75,340), withVelocity: .fast, thenHoldForDuration: 0.05)
-  sleep(1); capture("03-real-pommel-drag")
+  point(195,620).press(forDuration: 0.1, thenDragTo: point(75,465), withVelocity: .fast, thenHoldForDuration: 0.05)
+  sleep(1); capture("03-real-whip base-drag")
   app.buttons["Pause game"].tap()
   XCTAssertTrue(app.buttons["Keep playing"].waitForExistence(timeout:5))
   capture("04-paused")
