@@ -30,3 +30,6 @@ The finger now controls a 40 logical-pixel rigid grip. The rope attaches to its 
 
 ### Full rotation correction
 Removed the upright spring and ±0.5rad cap after user feedback. The grip now follows the full two-dimensional reconstructed drag heading, using shortest-arc rotation with an18ms exponential response; holds the last heading below45px/s to suppress stationary jitter. No positional prediction or tip-speed scaling. Four-direction tests verify orientation, fixed grip length, cap attachment and no upright reset.
+
+### Opposite drag heading
+User correction: the rigid grip points opposite the reconstructed drag direction (atan2(-dy,-dx)), rather than into the movement. Shortest-arc smoothing, heading retention, finger translation and sonic collision gate are unchanged.

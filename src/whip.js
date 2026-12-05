@@ -31,7 +31,7 @@ export class Whip {
  move(x,y){this.target={x:clamp(x,25,365),y:clamp(y,455,665)};}
  release(){this.held=false;}
  handleTip(base=this.base,angle=this.handleAngle){return {x:base.x+Math.cos(angle)*this.handleLength,y:base.y+Math.sin(angle)*this.handleLength};}
- step(dt){const previousAngle=this.handleAngle;const dx=this.target.x-this.base.x,dy=this.target.y-this.base.y;if(Math.hypot(dx,dy)/Math.max(dt,.001)>45)this.handleHeading=Math.atan2(dy,dx);const turn=Math.atan2(Math.sin(this.handleHeading-this.handleAngle),Math.cos(this.handleHeading-this.handleAngle));this.handleAngle+=turn*(-Math.expm1(-dt/.018));const old={...this.base},to={...this.target},substeps=16,h=dt/substeps,sweeps=[],cracks=[];let peak=0;
+ step(dt){const previousAngle=this.handleAngle;const dx=this.target.x-this.base.x,dy=this.target.y-this.base.y;if(Math.hypot(dx,dy)/Math.max(dt,.001)>45)this.handleHeading=Math.atan2(-dy,-dx);const turn=Math.atan2(Math.sin(this.handleHeading-this.handleAngle),Math.cos(this.handleHeading-this.handleAngle));this.handleAngle+=turn*(-Math.expm1(-dt/.018));const old={...this.base},to={...this.target},substeps=16,h=dt/substeps,sweeps=[],cracks=[];let peak=0;
  for(let step=1;step<=substeps;step++){
  const root=this.handleTip({x:old.x+(to.x-old.x)*step/substeps,y:old.y+(to.y-old.y)*step/substeps},previousAngle+(this.handleAngle-previousAngle)*step/substeps);const tip=this.nodes.at(-1),before={x:tip.x,y:tip.y};
  for(let i=1;i<this.nodes.length;i++){const n=this.nodes[i],x=n.x,y=n.y;const vx=(n.x-n.px)/h/PIXELS_PER_METER,vy=(n.y-n.py)/h/PIXELS_PER_METER;
