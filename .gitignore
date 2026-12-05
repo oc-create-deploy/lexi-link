@@ -73,3 +73,13 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Whip Pop! replacement runtime
+node_modules/
+dist/
+qa/
+ios/App/Pods/
+ios/App/build/
+*.xcarchive
+*.ipa
+.DS_Store
